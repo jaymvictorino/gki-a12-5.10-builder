@@ -19,7 +19,7 @@ readonly BUILD_TYPE="${BUILD_TYPE:-normal}"
 if [[ "$BUILD_TYPE" == "staging" ]]; then
     readonly LOCAL_VERSION="-hwhe-idk"
 else
-    readonly LOCAL_VERSION="-hwhe"
+    readonly LOCAL_VERSION="-hwhe=ic"
 fi
 
 # --- Logging ---------------------------------------------------------------
