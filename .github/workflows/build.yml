@@ -81,8 +81,8 @@ jobs:
       - name: Checkout kernel source
         uses: actions/checkout@v7
         with:
-          repository: ramabondanp/android_kernel_common-5.10
-          ref: ${{ inputs.build_type == 'staging' && 'android12-5.10-staging' || 'android12-5.10' }}
+          repository: ValentineSCLAIR/kernel_android12-5.10
+          ref: ${{ inputs.build_type == 'staging' && 'android12-5.10-staging' || 'crown-main' }}
           path: kernel
 
       # 3. Free disk space — a full LTO kernel build needs ~25+ GB.
