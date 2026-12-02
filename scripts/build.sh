@@ -2,13 +2,12 @@
 # Android 12-5.10 Kernel Build Script
 set -euo pipefail
 
-# --- Configuration ---------------------------------------------------------
-readonly LLVM_VERSION="23.1.6"
-readonly LLVM_ARCH="x86_64"
-readonly LLVM_MAJOR="${LLVM_VERSION%%.*}"
+# --- Toolchain -------------------------------------------------------------
+# AOSP Clang 12.0.5 (r416183b) - Required for GKI KMI compatibility
+readonly CLANG_VERSION="r416183b"
 readonly TOOLCHAIN_ROOT="$HOME/kernel/toolchain"
-readonly CLANG_URL="https://mirrors.edge.kernel.org/pub/tools/llvm/files/llvm-${LLVM_VERSION}-${LLVM_ARCH}.tar.xz"
-readonly CLANG_HOME="$TOOLCHAIN_ROOT/clang-${LLVM_MAJOR}"
+readonly CLANG_HOME="$TOOLCHAIN_ROOT/clang-12"
+readonly CLANG_URL="https://android.googlesource.com/platform//prebuilts/clang/host/linux-x86/+archive/b669748458572622ed716407611633c5415da25c/clang-${CLANG_VERSION}.tar.gz"
 readonly OUT_DIR="out"
 readonly TARGET_ARCH="arm64"
 readonly TIMEZONE="Asia/Manila"
