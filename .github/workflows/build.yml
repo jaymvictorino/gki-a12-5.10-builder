@@ -96,6 +96,13 @@ jobs:
           large-packages: true
           docker-images: true
           swap-storage: false
+      
+      # 3b. Cache the AOSP Clang 12 toolchain to save download/extract time
+      - name: Cache Clang 12 toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/kernel/toolchain/clang-12
+          key: aosp-clang-12-r416183b-${{ runner.os }}
 
       # 4. Install host dependencies + Python packages for KMI verification.
       - name: Install build dependencies
