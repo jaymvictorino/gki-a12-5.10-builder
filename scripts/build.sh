@@ -110,7 +110,7 @@ main() {
     local t0=$SECONDS
     trap 'rc=$?; if (( rc )); then log_err "Build gagal (exit=$rc) setelah $((SECONDS/60))m $((SECONDS%60))s"; fi' EXIT
 
-    fetch_toolchain "clang-$LLVM_MAJOR" "$CLANG_URL" "$CLANG_HOME" bin/clang
+    fetch_toolchain "clang-12" "$CLANG_URL" "$CLANG_HOME" bin/clang
     setup_environment
     setup_nomount
     configure_kernel
