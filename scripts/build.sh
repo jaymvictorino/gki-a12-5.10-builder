@@ -26,29 +26,34 @@ log_info() { printf '\033[0;32m[INFO]\033[0m %s\n' "$1"; }
 log_warn() { printf '\033[1;33m[WARN]\033[0m %s\n' "$1"; }
 log_err()  { printf '\033[0;31m[ERROR]\033[0m %s\n' "$1" >&2; }
 
-# --- Toolchain -------------------------------------------------------------
+# --- Toolchain Fetcher -----------------------------------------------------
 # Args: name url dest marker
 fetch_toolchain() {
     local n=$1 u=$2 d=$3 m=$4
     [[ -n "$m" && -e "$d/$m" ]] && { log_info "Toolchain $n sudah siap."; return 0; }
-
     log_info "Mengunduh toolchain $n..."
     mkdir -p "$d"
-
     local t; t=$(mktemp) || { log_err "Gagal mktemp."; return 1; }
-
-    # Per-tool argv: cells of `cmd` become distinct argv entries via "${cmd[@]}".
-    # curl butuh "-o FILE" setelah URL; wget butuh "-qO FILE" sebelum URL.
+    
     local -a cmd
     if   command -v curl >/dev/null; then cmd=(curl -fL "$u" -o "$t")
     elif command -v wget >/dev/null; then cmd=(wget -qO "$t" "$u")
     else rm -f "$t"; log_err "curl atau wget tidak ditemukan."; return 1; fi
-
+    
     if ! "${cmd[@]}"; then
         rm -f "$t"; log_err "Gagal mengunduh $u."; return 1
     fi
+    
     log_info "Mengekstrak..."
-    if ! tar -xJf "$t" -C "$d" --strip-components=1; then
+    # Auto-detect compression format (xz, gzip, or bzip2)
+    local tar_flag="-xJf"
+    if file "$t" | grep -q "gzip compressed"; then
+        tar_flag="-xzf"
+    elif file "$t" | grep -q "bzip2 compressed"; then
+        tar_flag="-xjf"
+    fi
+    
+    if ! tar $tar_flag "$t" -C "$d" --strip-components=1; then
         rm -f "$t"; log_err "Gagal mengekstrak."; return 1
     fi
     rm -f "$t"
