@@ -161,7 +161,7 @@ jobs:
           KCOMMIT_SHORT=$(git -C "$KSRC" rev-parse --short HEAD)
           KCOMMIT_LONG=$(git -C "$KSRC" rev-parse HEAD)
 
-          LLVM_VER=$(grep -oP 'readonly LLVM_VERSION="\K[^"]+' \
+          LLVM_VER=$(grep -oP 'readonly CLANG_VERSION="\K[^"]+' \
                         "$GITHUB_WORKSPACE/scripts/build.sh")
 
           BAKASU_VER="n/a"
