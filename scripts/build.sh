@@ -53,10 +53,11 @@ fetch_toolchain() {
         tar_flag="-xjf"
     fi
     
-    if ! tar $tar_flag "$t" -C "$d" --strip-components=1; then
+    if ! tar "$tar_flag" "$t" -C "$d"; then
         rm -f "$t"; log_err "Gagal mengekstrak."; return 1
     fi
     rm -f "$t"
+    [[ -e "$d/$m" ]] || { log_err "Toolchain $n tidak berisi $m."; return 1; }
 }
 
 # --- Kernel Build Steps ----------------------------------------------------
